@@ -57,15 +57,15 @@
       height: 100svh;
     }
 
-    /* Ambient starfield + warm peach/gold glow */
+    /* Ambient starfield + warm ruby/gold glow */
     .ambient-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle 360px at 50% 24%, rgba(217, 182, 117, 0.13) 0%, rgba(196, 143, 101, 0.05) 45%, rgba(5, 4, 4, 0) 76%),
-        radial-gradient(circle 520px at 50% 78%, rgba(217, 131, 74, 0.05) 0%, rgba(5, 4, 4, 0) 70%);
+        radial-gradient(circle 360px at 50% 24%, rgba(214, 40, 57, 0.16) 0%, rgba(148, 18, 34, 0.06) 45%, rgba(5, 4, 4, 0) 76%),
+        radial-gradient(circle 520px at 50% 78%, rgba(217, 131, 74, 0.04) 0%, rgba(5, 4, 4, 0) 70%);
     }
 
     /* Subtle floating golden dust & pinpoint stars */
@@ -326,9 +326,9 @@
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(245, 226, 200, 0.28) 0%,
-        rgba(217, 182, 117, 0.14) 40%,
-        rgba(196, 143, 101, 0.04) 66%,
+        rgba(232, 54, 72, 0.30) 0%,
+        rgba(166, 20, 38, 0.15) 42%,
+        rgba(110, 12, 24, 0.05) 66%,
         rgba(5, 4, 4, 0) 78%
       );
       opacity: 0;
@@ -763,13 +763,26 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      background: radial-gradient(circle at 38% 32%, #fae4c4 0%, #d9b675 52%, #9a623a 100%);
-      border: 1px solid rgba(255, 242, 220, 0.6);
+      background: radial-gradient(circle at 38% 32%, #ff7a8a 0%, #c81d32 52%, #5c0a14 100%);
+      border: 1px solid rgba(245, 226, 200, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #1a110b;
+      color: #fff2dc;
       font-size: 1.35rem;
+    }
+
+    /* Hidden YouTube audio iframe (kept 1x1 so mobile browsers allow playback) */
+    .yt-audio-host {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
     }
 
     .song-title {
@@ -935,7 +948,7 @@
     </div>
     <p class="gate-date">01 JAN 2027</p>
     <h1 class="gate-title">هدية ليكي يا مريم</h1>
-    <p class="gate-sub">ليلة رأس السنة… افتحيها واسمعي اللحن</p>
+    <p class="gate-sub">ليلة رأس السنة… افتحيها واسمعي الأغنية</p>
     <button type="button" id="openGiftBtn" class="gate-btn">
       <span>افتحي هديتك</span>
       <span aria-hidden="true">✦</span>
@@ -1046,8 +1059,8 @@
     <div class="section-divider" aria-hidden="true"></div>
 
     <!-- Golden Rose Vinyl Romantic Music Player -->
-    <section class="player-section" aria-label="لحن ليكي">
-      <h2 class="section-heading">لحن ليكي</h2>
+    <section class="player-section" aria-label="أغنية ليكي">
+      <h2 class="section-heading">أغنية ليكي</h2>
       <div class="vinyl-stage">
         <div class="vinyl-orbit" id="vinylOrbit" aria-hidden="true">
           <span class="orbit-dot"></span>
@@ -1056,13 +1069,17 @@
           <div class="vinyl-center">✦</div>
         </div>
       </div>
-      <p class="song-title">على قد السما وقد النجوم</p>
+      <p class="song-title">تملي معاك — عمرو دياب</p>
       <button type="button" id="musicBtn" class="music-btn" aria-pressed="false">
         <span class="music-dot" aria-hidden="true"></span>
-        <span id="musicLabel">شغّل الموسيقى</span>
+        <span id="musicLabel">شغّل الأغنية</span>
       </button>
       <p class="player-hint">شغّليها وخلي الورد يدور ليكي</p>
     </section>
+
+    <div class="yt-audio-host" aria-hidden="true">
+      <div id="ytPlayer"></div>
+    </div>
 
     <footer>
       <p class="signature">من محمود</p>
@@ -1071,6 +1088,7 @@
 
   <script>
     const SINCE = "2025-07-20T00:00:00";
+    const YOUTUBE_VIDEO_ID = "EgmXTmj62ic"; // عمرو دياب - تملي معاك
 
     /* --- 1. Stippled Luminous Bouquet + Satin Bow + 4-Point Glints + Butterflies (Video 1 inspired) --- */
     const bouquetController = (function initBouquet() {
@@ -1090,13 +1108,13 @@
         return a + (b - a) * t;
       }
 
-      // Champagne-gold, peach, warm orange, and ivory-cream palette from Video 1
+      // Rich velvet red, deep burgundy, ruby crimson, and soft rose-blush palette
       function paletteColor(t, alpha) {
         const stops = [
-          [142, 99, 69],   // #8E6345 muted rose-bronze shadow
-          [196, 143, 101], // #C48F65 warm rose-gold
-          [217, 179, 140], // #D9B38C soft peach-gold
-          [245, 226, 200]  // #F5E2C8 luminous champagne-ivory
+          [78, 8, 18],     // #4E0812 deep velvet burgundy shadow
+          [148, 18, 34],   // #941222 rich ruby crimson
+          [214, 40, 57],   // #D62839 luminous velvet red
+          [255, 118, 134]  // #FF7686 soft rose-blush highlight
         ];
         const clamped = Math.max(0, Math.min(1, t));
         const scaled = clamped * (stops.length - 1);
@@ -1141,9 +1159,9 @@
           targetCtx.stroke();
         }
 
-        // Delicate stippled champagne highlights along the petal edge (Video 1 texture)
+        // Delicate stippled rose-pearl highlights along the petal edge
         if (stipple && radius > 9) {
-          targetCtx.fillStyle = "rgba(255, 244, 224, 0.45)";
+          targetCtx.fillStyle = "rgba(255, 214, 220, 0.48)";
           targetCtx.beginPath();
           targetCtx.arc(0, -radius * 0.78, 0.9, 0, Math.PI * 2);
           targetCtx.arc(radius * widthFactor * 0.35, -radius * 0.56, 0.7, 0, Math.PI * 2);
@@ -1267,8 +1285,8 @@
         targetCtx.translate(x, y);
 
         const glow = targetCtx.createRadialGradient(0, 0, maxRadius * 0.08, 0, 0, maxRadius * 1.1);
-        glow.addColorStop(0, "rgba(245, 226, 200, " + (0.24 * p).toFixed(3) + ")");
-        glow.addColorStop(0.55, "rgba(196, 143, 101, " + (0.10 * p).toFixed(3) + ")");
+        glow.addColorStop(0, "rgba(232, 54, 72, " + (0.26 * p).toFixed(3) + ")");
+        glow.addColorStop(0.55, "rgba(148, 18, 34, " + (0.12 * p).toFixed(3) + ")");
         glow.addColorStop(1, "rgba(5, 4, 4, 0)");
         targetCtx.fillStyle = glow;
         targetCtx.beginPath();
@@ -1290,20 +1308,20 @@
           targetCtx.translate(Math.sin(angle) * offsetDist, -Math.cos(angle) * offsetDist);
 
           const grad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, r);
-          grad.addColorStop(0, paletteColor(Math.max(0, t - 0.2), 0.80 * localP));
-          grad.addColorStop(0.55, paletteColor(Math.min(1, t + 0.08), 0.88 * localP));
-          grad.addColorStop(1, paletteColor(Math.min(1, t + 0.28), 0.94 * localP));
+          grad.addColorStop(0, paletteColor(Math.max(0, t - 0.2), 0.84 * localP));
+          grad.addColorStop(0.55, paletteColor(Math.min(1, t + 0.08), 0.90 * localP));
+          grad.addColorStop(1, paletteColor(Math.min(1, t + 0.28), 0.96 * localP));
 
-          const stroke = "rgba(255, 240, 218, " + (0.28 * localP).toFixed(3) + ")";
+          const stroke = "rgba(255, 206, 214, " + (0.28 * localP).toFixed(3) + ")";
           drawWingPetal(targetCtx, angle, r, 0.44 - t * 0.06, grad, stroke, i % 3 === 0);
           targetCtx.restore();
         }
 
         const coreR = maxRadius * 0.16 * p;
         const coreGrad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, coreR);
-        coreGrad.addColorStop(0, "rgba(255, 248, 234, " + (0.96 * p).toFixed(3) + ")");
-        coreGrad.addColorStop(0.6, "rgba(245, 226, 200, " + (0.75 * p).toFixed(3) + ")");
-        coreGrad.addColorStop(1, "rgba(217, 179, 140, 0)");
+        coreGrad.addColorStop(0, "rgba(255, 218, 224, " + (0.94 * p).toFixed(3) + ")");
+        coreGrad.addColorStop(0.6, "rgba(232, 54, 72, " + (0.78 * p).toFixed(3) + ")");
+        coreGrad.addColorStop(1, "rgba(148, 18, 34, 0)");
         targetCtx.fillStyle = coreGrad;
         targetCtx.beginPath();
         targetCtx.arc(0, 0, coreR, 0, Math.PI * 2);
@@ -1325,13 +1343,13 @@
         targetCtx.scale(0.62 + 0.38 * p, 0.62 + 0.38 * p);
         targetCtx.globalAlpha = p * 0.92;
 
-        // Long curving tails
+        // Long curving ruby-satin tails
         for (let dir = -1; dir <= 1; dir += 2) {
           const tailGrad = targetCtx.createLinearGradient(0, 0, dir * 42 * s, 60 * s);
-          tailGrad.addColorStop(0, "rgba(196, 143, 101, 0.85)");
-          tailGrad.addColorStop(0.45, "rgba(217, 182, 117, 0.82)");
-          tailGrad.addColorStop(0.8, "rgba(245, 226, 200, 0.78)");
-          tailGrad.addColorStop(1, "rgba(196, 143, 101, 0.55)");
+          tailGrad.addColorStop(0, "rgba(110, 12, 24, 0.9)");
+          tailGrad.addColorStop(0.45, "rgba(181, 23, 43, 0.88)");
+          tailGrad.addColorStop(0.8, "rgba(232, 62, 78, 0.82)");
+          tailGrad.addColorStop(1, "rgba(128, 14, 28, 0.65)");
 
           targetCtx.beginPath();
           targetCtx.moveTo(dir * 3 * s, 3 * s);
@@ -1342,7 +1360,7 @@
           targetCtx.closePath();
           targetCtx.fillStyle = tailGrad;
           targetCtx.fill();
-          targetCtx.strokeStyle = "rgba(255, 244, 224, 0.42)";
+          targetCtx.strokeStyle = "rgba(255, 206, 214, 0.42)";
           targetCtx.lineWidth = 0.75;
           targetCtx.stroke();
         }
@@ -1350,10 +1368,10 @@
         // Translucent shimmer double loops
         for (let dir = -1; dir <= 1; dir += 2) {
           const loopGrad = targetCtx.createLinearGradient(0, -16 * s, dir * 52 * s, 14 * s);
-          loopGrad.addColorStop(0, "rgba(196, 143, 101, 0.82)");
-          loopGrad.addColorStop(0.4, "rgba(217, 182, 117, 0.76)");
-          loopGrad.addColorStop(0.75, "rgba(245, 226, 200, 0.88)");
-          loopGrad.addColorStop(1, "rgba(196, 143, 101, 0.72)");
+          loopGrad.addColorStop(0, "rgba(110, 12, 24, 0.88)");
+          loopGrad.addColorStop(0.4, "rgba(181, 23, 43, 0.84)");
+          loopGrad.addColorStop(0.75, "rgba(240, 78, 94, 0.90)");
+          loopGrad.addColorStop(1, "rgba(138, 16, 32, 0.78)");
 
           targetCtx.beginPath();
           targetCtx.moveTo(0, 0);
@@ -1362,27 +1380,27 @@
           targetCtx.closePath();
           targetCtx.fillStyle = loopGrad;
           targetCtx.fill();
-          targetCtx.strokeStyle = "rgba(255, 246, 228, 0.5)";
+          targetCtx.strokeStyle = "rgba(255, 214, 220, 0.48)";
           targetCtx.lineWidth = 0.85;
           targetCtx.stroke();
 
           targetCtx.beginPath();
           targetCtx.moveTo(dir * 6 * s, 1 * s);
           targetCtx.quadraticCurveTo(dir * 28 * s, -4 * s, dir * 40 * s, 3 * s);
-          targetCtx.strokeStyle = "rgba(120, 72, 40, 0.32)";
+          targetCtx.strokeStyle = "rgba(64, 6, 14, 0.45)";
           targetCtx.lineWidth = 1.0 * s;
           targetCtx.stroke();
         }
 
         const knotGrad = targetCtx.createRadialGradient(-2 * s, -2 * s, 1, 0, 1 * s, 11 * s);
-        knotGrad.addColorStop(0, "#fff4e0");
-        knotGrad.addColorStop(0.55, "#d9b675");
-        knotGrad.addColorStop(1, "#a66d46");
+        knotGrad.addColorStop(0, "#ff8b99");
+        knotGrad.addColorStop(0.55, "#c81d32");
+        knotGrad.addColorStop(1, "#5c0a14");
         targetCtx.beginPath();
         targetCtx.ellipse(0, 2 * s, 8.5 * s, 7 * s, 0, 0, Math.PI * 2);
         targetCtx.fillStyle = knotGrad;
         targetCtx.fill();
-        targetCtx.strokeStyle = "rgba(255, 246, 228, 0.55)";
+        targetCtx.strokeStyle = "rgba(255, 216, 224, 0.5)";
         targetCtx.lineWidth = 0.75;
         targetCtx.stroke();
 
@@ -1399,8 +1417,8 @@
         targetCtx.globalAlpha = alpha;
 
         const aura = targetCtx.createRadialGradient(0, 0, 0, 0, 0, size * 1.9);
-        aura.addColorStop(0, "rgba(245, 226, 200, 0.26)");
-        aura.addColorStop(1, "rgba(245, 226, 200, 0)");
+        aura.addColorStop(0, "rgba(255, 130, 145, 0.28)");
+        aura.addColorStop(1, "rgba(255, 130, 145, 0)");
         targetCtx.fillStyle = aura;
         targetCtx.beginPath();
         targetCtx.arc(0, 0, size * 1.9, 0, Math.PI * 2);
@@ -1411,21 +1429,21 @@
           targetCtx.scale(side * flap, 1);
 
           const upperGrad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, size * 1.25);
-          upperGrad.addColorStop(0, "rgba(196, 143, 101, 0.75)");
-          upperGrad.addColorStop(0.55, "rgba(240, 201, 160, 0.82)");
-          upperGrad.addColorStop(1, "rgba(255, 245, 228, 0.92)");
-          drawWingPetal(targetCtx, 0.88, size * 1.25, 0.48, upperGrad, "rgba(90, 56, 36, 0.45)", false);
+          upperGrad.addColorStop(0, "rgba(148, 18, 34, 0.8)");
+          upperGrad.addColorStop(0.55, "rgba(224, 58, 75, 0.86)");
+          upperGrad.addColorStop(1, "rgba(255, 198, 206, 0.94)");
+          drawWingPetal(targetCtx, 0.88, size * 1.25, 0.48, upperGrad, "rgba(78, 8, 18, 0.48)", false);
 
           const lowerGrad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, size * 0.86);
-          lowerGrad.addColorStop(0, "rgba(196, 143, 101, 0.7)");
-          lowerGrad.addColorStop(0.65, "rgba(245, 226, 200, 0.82)");
-          lowerGrad.addColorStop(1, "rgba(217, 182, 117, 0.78)");
-          drawWingPetal(targetCtx, 2.08, size * 0.86, 0.46, lowerGrad, "rgba(90, 56, 36, 0.35)", false);
+          lowerGrad.addColorStop(0, "rgba(130, 14, 28, 0.78)");
+          lowerGrad.addColorStop(0.65, "rgba(232, 74, 90, 0.84)");
+          lowerGrad.addColorStop(1, "rgba(255, 180, 190, 0.82)");
+          drawWingPetal(targetCtx, 2.08, size * 0.86, 0.46, lowerGrad, "rgba(78, 8, 18, 0.38)", false);
 
           targetCtx.restore();
         }
 
-        targetCtx.fillStyle = "#fff4e2";
+        targetCtx.fillStyle = "#ffe0e5";
         targetCtx.beginPath();
         targetCtx.ellipse(0, 0, size * 0.1, size * 0.42, 0, 0, Math.PI * 2);
         targetCtx.fill();
@@ -1516,7 +1534,7 @@
             if (pAlpha > 0.02) {
               ctx.save();
               ctx.translate(px, py);
-              drawWingPetal(ctx, elapsed * 0.6 + dp.ph, dp.s * unit, 0.42, "rgba(245, 226, 200, " + pAlpha.toFixed(3) + ")", null, false);
+              drawWingPetal(ctx, elapsed * 0.6 + dp.ph, dp.s * unit, 0.42, "rgba(224, 52, 70, " + pAlpha.toFixed(3) + ")", null, false);
               ctx.restore();
             }
           }
@@ -1594,7 +1612,7 @@
       };
     })();
 
-    /* --- 2. Rich Romantic Web Audio Ballad (Warm Piano + Soft Strings + Echo) --- */
+    /* --- 2. Amr Diab Romantic Song via Official YouTube IFrame API --- */
     const musicController = (function initMusic() {
       const btn = document.getElementById("musicBtn");
       const label = document.getElementById("musicLabel");
@@ -1604,160 +1622,88 @@
       const vinylDisc = document.getElementById("vinylDisc");
       const vinylOrbit = document.getElementById("vinylOrbit");
 
-      let ctx = null;
-      let masterGain = null;
-      let delayNode = null;
-      let delayGain = null;
-      let loopTimer = null;
+      let player = null;
+      let isReady = false;
       let isPlaying = false;
-      let stepIndex = 0;
-
-      // Lush romantic ballad progression in F major / D minor (Dm9 -> Bbmaj7 -> Fmaj7 -> Csus4/A7)
-      // Each step has arpeggio note (a), optional expressive melody (m), and warm bass pad (b)
-      const ballad = [
-        // Bar 1: Dm9
-        { a: 146.83, b: 73.42,  m: 440.00 },
-        { a: 220.00 },
-        { a: 293.66, m: 523.25 },
-        { a: 329.63 },
-        { a: 349.23, m: 440.00 },
-        { a: 220.00 },
-        // Bar 2: Bbmaj7
-        { a: 116.54, b: 116.54, m: 392.00 },
-        { a: 174.61 },
-        { a: 220.00, m: 440.00 },
-        { a: 293.66 },
-        { a: 349.23, m: 349.23 },
-        { a: 220.00 },
-        // Bar 3: Fmaj7
-        { a: 174.61, b: 87.31,  m: 329.63 },
-        { a: 261.63 },
-        { a: 329.63, m: 349.23 },
-        { a: 349.23 },
-        { a: 440.00, m: 392.00 },
-        { a: 261.63 },
-        // Bar 4: C9 -> A7(b9) tender turnaround
-        { a: 130.81, b: 130.81, m: 329.63 },
-        { a: 196.00 },
-        { a: 261.63, m: 293.66 },
-        { a: 220.00, b: 110.00 },
-        { a: 277.18, m: 329.63 },
-        { a: 220.00 }
-      ];
-
-      const STEP_MS = 620;
+      let pendingPlay = false;
 
       function syncUI() {
         btn.setAttribute("aria-pressed", String(isPlaying));
         floatBtn.setAttribute("aria-pressed", String(isPlaying));
-        label.textContent = isPlaying ? "وقف الموسيقى" : "شغّل الموسيقى";
+        label.textContent = isPlaying ? "وقف الأغنية" : "شغّل الأغنية";
         iconOn.style.display = isPlaying ? "block" : "none";
         iconOff.style.display = isPlaying ? "none" : "block";
         vinylDisc.classList.toggle("is-playing", isPlaying);
         vinylOrbit.classList.toggle("is-playing", isPlaying);
       }
 
-      function playVoice(freq, durSec, peakGain, waveType, attackSec) {
-        if (!ctx || !masterGain) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
+      window.onYouTubeIframeAPIReady = function () {
+        player = new window.YT.Player("ytPlayer", {
+          videoId: YOUTUBE_VIDEO_ID,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            loop: 1,
+            playlist: YOUTUBE_VIDEO_ID,
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1,
+            origin: window.location.origin
+          },
+          events: {
+            onReady: function () {
+              isReady = true;
+              if (pendingPlay) {
+                pendingPlay = false;
+                start();
+              }
+            },
+            onStateChange: function (event) {
+              if (event.data === window.YT.PlayerState.PLAYING) {
+                isPlaying = true;
+                syncUI();
+              } else if (
+                event.data === window.YT.PlayerState.PAUSED ||
+                event.data === window.YT.PlayerState.ENDED
+              ) {
+                isPlaying = false;
+                syncUI();
+              }
+            }
+          }
+        });
+      };
 
-        osc.type = waveType;
-        osc.frequency.setValueAtTime(freq, now);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1450, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(peakGain, now + attackSec);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
-
-        osc.start(now);
-        osc.stop(now + durSec + 0.06);
-      }
-
-      function scheduleStep() {
-        if (!isPlaying || !ctx) return;
-        const n = ballad[stepIndex % ballad.length];
-        stepIndex += 1;
-
-        // Soft harp/piano arpeggio
-        playVoice(n.a, 2.5, 0.11, "sine", 0.06);
-        playVoice(n.a * 2, 1.6, 0.02, "triangle", 0.08);
-
-        // Expressive romantic upper melody
-        if (n.m) {
-          playVoice(n.m, 2.9, 0.085, "sine", 0.14);
-          playVoice(n.m * 0.5, 2.2, 0.022, "triangle", 0.18);
-        }
-
-        // Warm low string pad
-        if (n.b) {
-          playVoice(n.b, 4.1, 0.095, "triangle", 0.35);
-          playVoice(n.b * 1.5, 3.6, 0.032, "sine", 0.4);
-        }
-      }
-
-      function ensureContext() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return false;
-        if (!ctx) {
-          ctx = new AudioCtx();
-          masterGain = ctx.createGain();
-          masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-
-          // Gentle warm echo feedback for dreamy ballad depth
-          delayNode = ctx.createDelay(1.0);
-          delayNode.delayTime.setValueAtTime(0.38, ctx.currentTime);
-          delayGain = ctx.createGain();
-          delayGain.gain.setValueAtTime(0.26, ctx.currentTime);
-
-          masterGain.connect(ctx.destination);
-          masterGain.connect(delayNode);
-          delayNode.connect(delayGain);
-          delayGain.connect(ctx.destination);
-        }
-        return true;
-      }
+      // Load official YouTube IFrame Player API
+      const ytScript = document.createElement("script");
+      ytScript.src = "https://www.youtube.com/iframe_api";
+      ytScript.async = true;
+      document.head.appendChild(ytScript);
 
       function start() {
-        if (isPlaying) return;
-        if (!ensureContext()) return;
-
-        const resumePromise = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
-        resumePromise.then(function () {
-          if (ctx.state !== "running") return;
+        if (!isReady || !player) {
+          pendingPlay = true;
+          return;
+        }
+        try {
+          player.unMute();
+          player.setVolume(100);
+          player.playVideo();
           isPlaying = true;
-          const now = ctx.currentTime;
-          masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-          masterGain.gain.linearRampToValueAtTime(0.72, now + 0.55);
-
-          scheduleStep();
-          if (loopTimer) clearInterval(loopTimer);
-          loopTimer = setInterval(scheduleStep, STEP_MS);
           syncUI();
-        }).catch(function () {});
+        } catch (e) {}
       }
 
       function stop() {
+        pendingPlay = false;
+        if (isReady && player) {
+          try {
+            player.pauseVideo();
+          } catch (e) {}
+        }
         isPlaying = false;
-        if (loopTimer) {
-          clearInterval(loopTimer);
-          loopTimer = null;
-        }
-        if (ctx && masterGain) {
-          const now = ctx.currentTime;
-          masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-        }
         syncUI();
       }
 
