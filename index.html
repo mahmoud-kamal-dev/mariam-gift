@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0806">
+  <title>مريم — ليلة رأس السنة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0806;
+      --bg-card: rgba(255, 224, 186, 0.035);
+      --border-soft: rgba(232, 188, 130, 0.18);
+      --gold-bright: #f5d6a0;
+      --gold: #e4b572;
+      --gold-dim: #b88b52;
+      --peach: #e59c72;
+      --text-main: #f3e8da;
+      --text-soft: #cbb9a4;
+      --font-ar: 'Amiri', 'Traditional Arabic', 'Times New Roman', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100svh;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      line-height: 1.85;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Warm peach/gold ambient glow near the rose */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle 340px at 50% 24%, rgba(229, 156, 114, 0.15) 0%, rgba(228, 181, 114, 0.06) 42%, rgba(11, 8, 6, 0) 76%),
+        radial-gradient(circle 520px at 50% 78%, rgba(212, 146, 86, 0.05) 0%, rgba(11, 8, 6, 0) 70%);
+    }
+
+    /* 12 subtle floating golden dust motes */
+    .motes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .mote {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe8bc 0%, #e4b572 55%, rgba(228, 181, 114, 0) 100%);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: moteFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes moteFloat {
+      0%, 100% {
+        opacity: 0.08;
+        transform: translate3d(0, 0, 0) scale(0.85);
+      }
+      35% {
+        opacity: 0.55;
+        transform: translate3d(var(--dx, 10px), var(--dy, -22px), 0) scale(1.15);
+      }
+      70% {
+        opacity: 0.25;
+        transform: translate3d(calc(var(--dx, 10px) * -0.6), calc(var(--dy, -22px) * 1.4), 0) scale(0.95);
+      }
+    }
+
+    /* Main layout */
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 0 48px;
+    }
+
+    .eyebrow {
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-dim);
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: gentleFadeIn 0.9s ease-out 0.1s forwards;
+    }
+
+    /* Rose stage */
+    .rose-stage {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 12px;
+    }
+
+    .rose-halo {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(245, 214, 160, 0.34) 0%,
+        rgba(229, 156, 114, 0.18) 38%,
+        rgba(228, 181, 114, 0.05) 64%,
+        rgba(11, 8, 6, 0) 76%
+      );
+      opacity: 0;
+      transform: scale(0.7);
+      will-change: transform, opacity;
+      animation:
+        haloIgnite 0.9s ease-out 0.05s forwards,
+        haloBreathe 5.2s ease-in-out 1s infinite;
+    }
+
+    @keyframes haloIgnite {
+      0% {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      100% {
+        opacity: 0.85;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes haloBreathe {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
+
+    .rose-svg {
+      position: relative;
+      z-index: 2;
+      width: 186px;
+      height: 186px;
+      overflow: visible;
+      will-change: transform;
+      animation: roseBreathe 5.6s ease-in-out 2.15s infinite;
+    }
+
+    @keyframes roseBreathe {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.036);
+      }
+    }
+
+    .petal {
+      transform-origin: 0 0;
+      opacity: 0;
+      transform: scale(0.14) rotate(-18deg);
+      will-change: transform, opacity;
+      animation: petalBloom 0.62s cubic-bezier(0.22, 0.88, 0.32, 1) var(--d, 0.2s) forwards;
+    }
+
+    .rose-core {
+      transform-origin: 0 0;
+      opacity: 0;
+      transform: scale(0.2);
+      animation: coreBloom 0.7s ease-out 0.18s forwards;
+    }
+
+    @keyframes petalBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.14) rotate(-18deg);
+      }
+      55% {
+        opacity: 0.96;
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes coreBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.2);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Name */
+    .name {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--gold-bright);
+      letter-spacing: 0.01em;
+      margin-top: 2px;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: gentleFadeIn 0.9s ease-out 0.95s forwards;
+    }
+
+    /* Music toggle button */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+      background: rgba(228, 181, 114, 0.07);
+      border: 1px solid rgba(228, 181, 114, 0.34);
+      border-radius: 999px;
+      padding: 8px 22px;
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: gentleFadeIn 0.8s ease-out 1.25s forwards;
+      margin-bottom: 32px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .music-btn:hover {
+      background: rgba(228, 181, 114, 0.14);
+      border-color: rgba(245, 214, 160, 0.55);
+    }
+
+    .music-btn:active {
+      transform: scale(0.97);
+    }
+
+    .music-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .music-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .music-btn[aria-pressed="true"] {
+      background: rgba(229, 156, 114, 0.15);
+      border-color: rgba(245, 214, 160, 0.62);
+    }
+
+    .music-btn[aria-pressed="true"] .music-dot {
+      background-color: var(--peach);
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.3);
+      }
+    }
+
+    /* Hero staggered messages (every 0.55s) */
+    .hero-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 440px;
+    }
+
+    .hero-line {
+      font-size: 1.22rem;
+      color: var(--text-main);
+      opacity: 0;
+      transform: translateY(14px);
+      will-change: transform, opacity;
+      animation: lineRise 0.75s cubic-bezier(0.22, 0.78, 0.35, 1) var(--ld, 1.55s) forwards;
+    }
+
+    .hero-line:nth-child(1) { --ld: 1.55s; }
+    .hero-line:nth-child(2) { --ld: 2.10s; }
+    .hero-line:nth-child(3) { --ld: 2.65s; }
+
+    @keyframes lineRise {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle scroll cue */
+    .scroll-cue {
+      margin-top: 40px;
+      opacity: 0;
+      animation: gentleFadeIn 1s ease-out 3.2s forwards;
+    }
+
+    .scroll-cue-line {
+      display: block;
+      width: 1px;
+      height: 36px;
+      margin: 0 auto;
+      background: linear-gradient(to bottom, rgba(228, 181, 114, 0.5), rgba(228, 181, 114, 0));
+      animation: cueFloat 2.6s ease-in-out 3.3s infinite;
+    }
+
+    @keyframes cueFloat {
+      0%, 100% {
+        opacity: 0.4;
+        transform: translateY(0);
+      }
+      50% {
+        opacity: 0.9;
+        transform: translateY(6px);
+      }
+    }
+
+    /* Scroll-revealed messages section */
+    .story {
+      padding: 56px 0 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 72px;
+      text-align: center;
+    }
+
+    .story-item {
+      max-width: 460px;
+      padding: 12px 6px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 0.78, 0.35, 1), transform 0.85s cubic-bezier(0.22, 0.78, 0.35, 1);
+      will-change: transform, opacity;
+    }
+
+    .story-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-item p {
+      font-size: 1.28rem;
+      line-height: 1.95;
+      color: var(--text-main);
+    }
+
+    .divider {
+      width: 56px;
+      height: 1px;
+      margin: 44px auto 48px;
+      background: linear-gradient(to left, rgba(228, 181, 114, 0), rgba(228, 181, 114, 0.45), rgba(228, 181, 114, 0));
+    }
+
+    /* Counter section */
+    .counter-section {
+      text-align: center;
+      padding: 20px 0 44px;
+    }
+
+    .counter-title {
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: var(--gold-dim);
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .counter-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 4px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .counter-value {
+      font-size: clamp(1.25rem, 6vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .counter-label {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    /* Footer signature */
+    footer {
+      text-align: center;
+      padding: 28px 0 56px;
+    }
+
+    .signature {
+      font-size: 0.98rem;
+      color: var(--gold);
+      opacity: 0.88;
+      letter-spacing: 0.02em;
+    }
+
+    /* Responsive adjustments */
+    @media (min-width: 390px) {
+      .counter-grid {
+        gap: 10px;
+      }
+      .counter-box {
+        padding: 16px 8px 14px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .rose-stage {
+        width: 240px;
+        height: 240px;
+      }
+      .rose-halo {
+        width: 240px;
+        height: 240px;
+      }
+      .rose-svg {
+        width: 212px;
+        height: 212px;
+      }
+      .name {
+        font-size: 46px;
+      }
+      .eyebrow {
+        font-size: 1.05rem;
+      }
+      .hero-line {
+        font-size: 1.38rem;
+      }
+      .story {
+        padding: 72px 0 56px;
+        gap: 88px;
+      }
+      .story-item p {
+        font-size: 1.44rem;
+      }
+      .counter-grid {
+        gap: 14px;
+        max-width: 480px;
+      }
+      .counter-box {
+        padding: 20px 10px 16px;
+      }
+      .counter-label {
+        font-size: 0.92rem;
+      }
+      .signature {
+        font-size: 1.06rem;
+      }
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .eyebrow,
+      .name,
+      .music-btn,
+      .hero-line,
+      .scroll-cue,
+      .story-item,
+      .petal,
+      .rose-core {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .rose-halo {
+        opacity: 0.8 !important;
+        transform: scale(1) !important;
+      }
+      .mote {
+        opacity: 0.25 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- 12 gentle golden floating particles -->
+  <div class="motes" aria-hidden="true">
+    <span class="mote" style="top:11%;right:14%;width:3px;height:3px;--dur:11s;--delay:0s;--dx:12px;--dy:-18px"></span>
+    <span class="mote" style="top:18%;left:18%;width:4px;height:4px;--dur:14s;--delay:1.5s;--dx:-10px;--dy:-24px"></span>
+    <span class="mote" style="top:27%;right:24%;width:2.5px;height:2.5px;--dur:10s;--delay:3s;--dx:8px;--dy:-16px"></span>
+    <span class="mote" style="top:34%;left:12%;width:3.5px;height:3.5px;--dur:13s;--delay:0.8s;--dx:14px;--dy:-20px"></span>
+    <span class="mote" style="top:42%;right:10%;width:3px;height:3px;--dur:15s;--delay:2.2s;--dx:-12px;--dy:-26px"></span>
+    <span class="mote" style="top:52%;left:22%;width:2.5px;height:2.5px;--dur:12s;--delay:4s;--dx:9px;--dy:-18px"></span>
+    <span class="mote" style="top:60%;right:19%;width:4px;height:4px;--dur:16s;--delay:1.1s;--dx:-11px;--dy:-22px"></span>
+    <span class="mote" style="top:68%;left:14%;width:3px;height:3px;--dur:11.5s;--delay:2.8s;--dx:13px;--dy:-19px"></span>
+    <span class="mote" style="top:76%;right:26%;width:2.5px;height:2.5px;--dur:13.5s;--delay:0.4s;--dx:-9px;--dy:-21px"></span>
+    <span class="mote" style="top:84%;left:28%;width:3.5px;height:3.5px;--dur:14.5s;--delay:3.6s;--dx:10px;--dy:-25px"></span>
+    <span class="mote" style="top:22%;right:44%;width:2.5px;height:2.5px;--dur:12.5s;--delay:2.1s;--dx:-8px;--dy:-15px"></span>
+    <span class="mote" style="top:90%;right:15%;width:3px;height:3px;--dur:15.5s;--delay:1.7s;--dx:11px;--dy:-20px"></span>
+  </div>
+
+  <main>
+    <section class="hero" aria-label="تهنئة رأس السنة">
+      <p class="eyebrow">ليلة رأس السنة</p>
+
+      <!-- 26-petal SVG rose in 4 rings (8 + 7 + 6 + 5) -->
+      <div class="rose-stage">
+        <div class="rose-halo" aria-hidden="true"></div>
+        <svg class="rose-svg" viewBox="0 0 200 200" role="img" aria-label="وردة ذهبية متفتحة">
+          <defs>
+            <linearGradient id="ring1Grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b85c42" stop-opacity="0.92"/>
+              <stop offset="55%" stop-color="#db8a62" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#f2c48d" stop-opacity="0.96"/>
+            </linearGradient>
+            <linearGradient id="ring2Grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c96f4d" stop-opacity="0.94"/>
+              <stop offset="55%" stop-color="#e59d6c" stop-opacity="0.96"/>
+              <stop offset="100%" stop-color="#f7d59e" stop-opacity="0.98"/>
+            </linearGradient>
+            <linearGradient id="ring3Grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d88659" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#eeb278" stop-opacity="0.97"/>
+              <stop offset="100%" stop-color="#fbe1b0" stop-opacity="0.99"/>
+            </linearGradient>
+            <linearGradient id="ring4Grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e49d68" stop-opacity="0.96"/>
+              <stop offset="55%" stop-color="#f6cb8d" stop-opacity="0.98"/>
+              <stop offset="100%" stop-color="#fff0cc" stop-opacity="1"/>
+            </linearGradient>
+            <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff5d8"/>
+              <stop offset="60%" stop-color="#f4c784"/>
+              <stop offset="100%" stop-color="#d98756"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Ring 1 (outermost): 8 petals -->
+          <g id="ring-1" stroke="rgba(255, 232, 192, 0.28)" stroke-width="0.6">
+            <g transform="translate(100,100) rotate(0)"><path class="petal" style="--d:1.05s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(45)"><path class="petal" style="--d:1.12s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(90)"><path class="petal" style="--d:1.19s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(135)"><path class="petal" style="--d:1.26s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(180)"><path class="petal" style="--d:1.33s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(225)"><path class="petal" style="--d:1.40s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(270)"><path class="petal" style="--d:1.47s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(315)"><path class="petal" style="--d:1.54s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
+          </g>
+
+          <!-- Ring 2 (mid-outer): 7 petals -->
+          <g id="ring-2" stroke="rgba(255, 236, 200, 0.32)" stroke-width="0.6">
+            <g transform="translate(100,100) rotate(20)"><path class="petal" style="--d:0.72s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(71.4)"><path class="petal" style="--d:0.77s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(122.8)"><path class="petal" style="--d:0.82s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(174.2)"><path class="petal" style="--d:0.87s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(225.6)"><path class="petal" style="--d:0.92s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(277)"><path class="petal" style="--d:0.97s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(328.4)"><path class="petal" style="--d:1.02s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
+          </g>
+
+          <!-- Ring 3 (mid-inner): 6 petals -->
+          <g id="ring-3" stroke="rgba(255, 240, 210, 0.36)" stroke-width="0.6">
+            <g transform="translate(100,100) rotate(10)"><path class="petal" style="--d:0.44s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(70)"><path class="petal" style="--d:0.49s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(130)"><path class="petal" style="--d:0.54s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(190)"><path class="petal" style="--d:0.59s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(250)"><path class="petal" style="--d:0.64s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(310)"><path class="petal" style="--d:0.69s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
+          </g>
+
+          <!-- Ring 4 (innermost): 5 petals -->
+          <g id="ring-4" stroke="rgba(255, 246, 224, 0.42)" stroke-width="0.6">
+            <g transform="translate(100,100) rotate(36)"><path class="petal" style="--d:0.20s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(108)"><path class="petal" style="--d:0.25s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(180)"><path class="petal" style="--d:0.30s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(252)"><path class="petal" style="--d:0.35s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
+            <g transform="translate(100,100) rotate(324)"><path class="petal" style="--d:0.40s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
+          </g>
+
+          <!-- Golden rose heart -->
+          <g transform="translate(100,100)">
+            <circle class="rose-core" cx="0" cy="0" r="8.5" fill="url(#coreGrad)"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="name">مريم</h1>
+
+      <button type="button" id="musicBtn" class="music-btn" aria-pressed="false">
+        <span class="music-dot" aria-hidden="true"></span>
+        <span id="musicLabel">شغّل الموسيقى</span>
+      </button>
+
+      <div class="hero-messages">
+        <p class="hero-line">كل سنة وانتي طيبة يا مريم.</p>
+        <p class="hero-line">السنة اللي فاتت كانت أحلى بوجودك،</p>
+        <p class="hero-line">والجايه أتمنى تكون أحلى وأحلى.</p>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue-line"></span>
+      </div>
+    </section>
+
+    <!-- Scroll-triggered messages -->
+    <section class="story" aria-label="رسائل">
+      <div class="story-item">
+        <p>وجيتي غيرتي حاجات كتير فيا من غير ما تحسي.</p>
+      </div>
+      <div class="story-item">
+        <p>وأنا ممتن لكل يوم عرفتك فيه.</p>
+      </div>
+      <div class="story-item">
+        <p>كل سنة وانتي أقرب، وكل سنة وانتي أحلى.</p>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- Elapsed time counter -->
+    <section class="counter-section" aria-label="عداد الأيام">
+      <h2 class="counter-title">من يوم ما عرفتك</h2>
+      <div class="counter-grid" aria-live="off">
+        <div class="counter-box">
+          <span class="counter-value" id="c-days">0</span>
+          <span class="counter-label">أيام</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-value" id="c-hours">00</span>
+          <span class="counter-label">ساعات</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-value" id="c-minutes">00</span>
+          <span class="counter-label">دقايق</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-value" id="c-seconds">00</span>
+          <span class="counter-label">ثواني</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="signature">من محمود</p>
+    </footer>
+  </main>
+
+  <script>
+    const SINCE = "2025-07-20T00:00:00";
+
+    /* --- Elapsed counter --- */
+    (function initCounter() {
+      const startMs = new Date(SINCE).getTime();
+      const daysEl = document.getElementById("c-days");
+      const hoursEl = document.getElementById("c-hours");
+      const minutesEl = document.getElementById("c-minutes");
+      const secondsEl = document.getElementById("c-seconds");
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function tick() {
+        const diff = Math.max(0, Date.now() - startMs);
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        daysEl.textContent = String(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* --- Scroll reveal (IntersectionObserver, once only) --- */
+    (function initReveal() {
+      const items = document.querySelectorAll(".story-item");
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduced || !("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("is-visible"); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.28,
+        rootMargin: "0px 0px -40px 0px"
+      });
+
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+
+    /* --- Gentle Web Audio API arpeggio (minor / Nahawand mood, click-only) --- */
+    (function initMusic() {
+      const btn = document.getElementById("musicBtn");
+      const label = document.getElementById("musicLabel");
+
+      let ctx = null;
+      let masterGain = null;
+      let loopTimer = null;
+      let isPlaying = false;
+      let stepIndex = 0;
+
+      // Soft melancholic progression in D minor / Nahawand (Dm - Bbmaj7 - Gm7 - A7/E)
+      // Frequencies in Hz (warm mid-low range)
+      const sequence = [
+        // Bar 1: Dm (D3, A3, D4, F4, E4, A3)
+        { f: 146.83, b: 73.42 }, { f: 220.00 }, { f: 293.66 }, { f: 349.23 }, { f: 329.63 }, { f: 220.00 },
+        // Bar 2: Bbmaj7 (Bb2, F3, A3, D4, C4, F3)
+        { f: 116.54, b: 116.54 }, { f: 174.61 }, { f: 220.00 }, { f: 293.66 }, { f: 261.63 }, { f: 174.61 },
+        // Bar 3: Gm7 (G2, D3, G3, Bb3, A3, D3)
+        { f: 196.00, b: 98.00 }, { f: 293.66 }, { f: 392.00 }, { f: 466.16 }, { f: 440.00 }, { f: 293.66 },
+        // Bar 4: A7b9 / Nahawand resolution (A2, E3, G3, C#4, Bb3, A3)
+        { f: 110.00, b: 110.00 }, { f: 164.81 }, { f: 196.00 }, { f: 277.18 }, { f: 233.08 }, { f: 220.00 }
+      ];
+
+      const STEP_MS = 680;
+
+      function playNote(freq, durSec, peakGain, waveType) {
+        if (!ctx || !masterGain) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + durSec + 0.05);
+      }
+
+      function scheduleStep() {
+        if (!isPlaying || !ctx) return;
+        const note = sequence[stepIndex % sequence.length];
+        stepIndex += 1;
+
+        // Primary melody voice (sine) + gentle harmonic shimmer (triangle)
+        playNote(note.f, 2.35, 0.12, "sine");
+        playNote(note.f * 2, 1.55, 0.022, "triangle");
+
+        // Warm bass pad on bar downbeat
+        if (note.b) {
+          playNote(note.b, 3.8, 0.09, "triangle");
+        }
+      }
+
+      function startMusic() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        if (!ctx) {
+          ctx = new AudioCtx();
+          masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          masterGain.connect(ctx.destination);
+        }
+
+        if (ctx.state === "suspended") {
+          ctx.resume();
+        }
+
+        isPlaying = true;
+        stepIndex = 0;
+
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(0.65, now + 0.5);
+
+        scheduleStep();
+        loopTimer = setInterval(scheduleStep, STEP_MS);
+
+        btn.setAttribute("aria-pressed", "true");
+        label.textContent = "وقف الموسيقى";
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (loopTimer) {
+          clearInterval(loopTimer);
+          loopTimer = null;
+        }
+
+        if (ctx && masterGain) {
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        }
+
+        btn.setAttribute("aria-pressed", "false");
+        label.textContent = "شغّل الموسيقى";
+      }
+
+      btn.addEventListener("click", function () {
+        if (isPlaying) {
+          stopMusic();
+        } else {
+          startMusic();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
