@@ -122,32 +122,34 @@
       animation: gentleFadeIn 0.9s ease-out 0.1s forwards;
     }
 
-    /* Rose stage */
-    .rose-stage {
+    /* Bouquet stage */
+    .bouquet-stage {
       position: relative;
-      width: 210px;
-      height: 210px;
+      width: 100%;
+      max-width: 440px;
+      height: 295px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px 0 12px;
+      margin: 0 auto 6px;
     }
 
     .rose-halo {
       position: absolute;
-      width: 210px;
-      height: 210px;
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(245, 214, 160, 0.34) 0%,
-        rgba(229, 156, 114, 0.18) 38%,
-        rgba(228, 181, 114, 0.05) 64%,
-        rgba(11, 8, 6, 0) 76%
+        rgba(240, 201, 160, 0.30) 0%,
+        rgba(232, 176, 106, 0.16) 38%,
+        rgba(217, 131, 74, 0.05) 64%,
+        rgba(11, 8, 6, 0) 78%
       );
       opacity: 0;
-      transform: scale(0.7);
+      transform: scale(0.72);
       will-change: transform, opacity;
+      pointer-events: none;
       animation:
         haloIgnite 0.9s ease-out 0.05s forwards,
         haloBreathe 5.2s ease-in-out 1s infinite;
@@ -156,10 +158,10 @@
     @keyframes haloIgnite {
       0% {
         opacity: 0;
-        transform: scale(0.7);
+        transform: scale(0.72);
       }
       100% {
-        opacity: 0.85;
+        opacity: 0.88;
         transform: scale(1);
       }
     }
@@ -175,63 +177,13 @@
       }
     }
 
-    .rose-svg {
+    .bouquet-canvas {
       position: relative;
       z-index: 2;
-      width: 186px;
-      height: 186px;
-      overflow: visible;
-      will-change: transform;
-      animation: roseBreathe 5.6s ease-in-out 2.15s infinite;
-    }
-
-    @keyframes roseBreathe {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.036);
-      }
-    }
-
-    .petal {
-      transform-origin: 0 0;
-      opacity: 0;
-      transform: scale(0.14) rotate(-18deg);
-      will-change: transform, opacity;
-      animation: petalBloom 0.62s cubic-bezier(0.22, 0.88, 0.32, 1) var(--d, 0.2s) forwards;
-    }
-
-    .rose-core {
-      transform-origin: 0 0;
-      opacity: 0;
-      transform: scale(0.2);
-      animation: coreBloom 0.7s ease-out 0.18s forwards;
-    }
-
-    @keyframes petalBloom {
-      0% {
-        opacity: 0;
-        transform: scale(0.14) rotate(-18deg);
-      }
-      55% {
-        opacity: 0.96;
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-      }
-    }
-
-    @keyframes coreBloom {
-      0% {
-        opacity: 0;
-        transform: scale(0.2);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
     }
 
     /* Name */
@@ -493,17 +445,13 @@
     }
 
     @media (min-width: 768px) {
-      .rose-stage {
-        width: 240px;
-        height: 240px;
+      .bouquet-stage {
+        max-width: 520px;
+        height: 350px;
       }
       .rose-halo {
-        width: 240px;
-        height: 240px;
-      }
-      .rose-svg {
-        width: 212px;
-        height: 212px;
+        width: 310px;
+        height: 310px;
       }
       .name {
         font-size: 46px;
@@ -550,9 +498,7 @@
       .music-btn,
       .hero-line,
       .scroll-cue,
-      .story-item,
-      .petal,
-      .rose-core {
+      .story-item {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -590,85 +536,10 @@
     <section class="hero" aria-label="تهنئة رأس السنة">
       <p class="eyebrow">ليلة رأس السنة</p>
 
-      <!-- 26-petal SVG rose in 4 rings (8 + 7 + 6 + 5) -->
-      <div class="rose-stage">
+      <!-- Mathematical canvas bouquet: 6 spiral roses, satin bow, and 10 butterflies -->
+      <div class="bouquet-stage">
         <div class="rose-halo" aria-hidden="true"></div>
-        <svg class="rose-svg" viewBox="0 0 200 200" role="img" aria-label="وردة ذهبية متفتحة">
-          <defs>
-            <linearGradient id="ring1Grad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#b85c42" stop-opacity="0.92"/>
-              <stop offset="55%" stop-color="#db8a62" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#f2c48d" stop-opacity="0.96"/>
-            </linearGradient>
-            <linearGradient id="ring2Grad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#c96f4d" stop-opacity="0.94"/>
-              <stop offset="55%" stop-color="#e59d6c" stop-opacity="0.96"/>
-              <stop offset="100%" stop-color="#f7d59e" stop-opacity="0.98"/>
-            </linearGradient>
-            <linearGradient id="ring3Grad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#d88659" stop-opacity="0.95"/>
-              <stop offset="55%" stop-color="#eeb278" stop-opacity="0.97"/>
-              <stop offset="100%" stop-color="#fbe1b0" stop-opacity="0.99"/>
-            </linearGradient>
-            <linearGradient id="ring4Grad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e49d68" stop-opacity="0.96"/>
-              <stop offset="55%" stop-color="#f6cb8d" stop-opacity="0.98"/>
-              <stop offset="100%" stop-color="#fff0cc" stop-opacity="1"/>
-            </linearGradient>
-            <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff5d8"/>
-              <stop offset="60%" stop-color="#f4c784"/>
-              <stop offset="100%" stop-color="#d98756"/>
-            </radialGradient>
-          </defs>
-
-          <!-- Ring 1 (outermost): 8 petals -->
-          <g id="ring-1" stroke="rgba(255, 232, 192, 0.28)" stroke-width="0.6">
-            <g transform="translate(100,100) rotate(0)"><path class="petal" style="--d:1.05s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(45)"><path class="petal" style="--d:1.12s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(90)"><path class="petal" style="--d:1.19s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(135)"><path class="petal" style="--d:1.26s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(180)"><path class="petal" style="--d:1.33s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(225)"><path class="petal" style="--d:1.40s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(270)"><path class="petal" style="--d:1.47s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(315)"><path class="petal" style="--d:1.54s" fill="url(#ring1Grad)" d="M0,0 C-22,-18 -34,-54 -14,-74 C-4,-83 4,-83 14,-74 C34,-54 22,-18 0,0 Z"/></g>
-          </g>
-
-          <!-- Ring 2 (mid-outer): 7 petals -->
-          <g id="ring-2" stroke="rgba(255, 236, 200, 0.32)" stroke-width="0.6">
-            <g transform="translate(100,100) rotate(20)"><path class="petal" style="--d:0.72s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(71.4)"><path class="petal" style="--d:0.77s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(122.8)"><path class="petal" style="--d:0.82s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(174.2)"><path class="petal" style="--d:0.87s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(225.6)"><path class="petal" style="--d:0.92s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(277)"><path class="petal" style="--d:0.97s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(328.4)"><path class="petal" style="--d:1.02s" fill="url(#ring2Grad)" d="M0,0 C-19,-15 -28,-44 -11,-59 C-3,-66 3,-66 11,-59 C28,-44 19,-15 0,0 Z"/></g>
-          </g>
-
-          <!-- Ring 3 (mid-inner): 6 petals -->
-          <g id="ring-3" stroke="rgba(255, 240, 210, 0.36)" stroke-width="0.6">
-            <g transform="translate(100,100) rotate(10)"><path class="petal" style="--d:0.44s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(70)"><path class="petal" style="--d:0.49s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(130)"><path class="petal" style="--d:0.54s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(190)"><path class="petal" style="--d:0.59s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(250)"><path class="petal" style="--d:0.64s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(310)"><path class="petal" style="--d:0.69s" fill="url(#ring3Grad)" d="M0,0 C-15,-12 -22,-33 -8,-44 C-2,-49 2,-49 8,-44 C22,-33 15,-12 0,0 Z"/></g>
-          </g>
-
-          <!-- Ring 4 (innermost): 5 petals -->
-          <g id="ring-4" stroke="rgba(255, 246, 224, 0.42)" stroke-width="0.6">
-            <g transform="translate(100,100) rotate(36)"><path class="petal" style="--d:0.20s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(108)"><path class="petal" style="--d:0.25s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(180)"><path class="petal" style="--d:0.30s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(252)"><path class="petal" style="--d:0.35s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
-            <g transform="translate(100,100) rotate(324)"><path class="petal" style="--d:0.40s" fill="url(#ring4Grad)" d="M0,0 C-11,-9 -16,-22 -6,-30 C-1.5,-33 1.5,-33 6,-30 C16,-22 11,-9 0,0 Z"/></g>
-          </g>
-
-          <!-- Golden rose heart -->
-          <g transform="translate(100,100)">
-            <circle class="rose-core" cx="0" cy="0" r="8.5" fill="url(#coreGrad)"/>
-          </g>
-        </svg>
+        <canvas id="bouquetCanvas" class="bouquet-canvas" role="img" aria-label="بوكيه ورد ذهبي وخوخي متفتح مع فيونكة ساتان وفراشات"></canvas>
       </div>
 
       <h1 class="name">مريم</h1>
@@ -734,6 +605,494 @@
 
   <script>
     const SINCE = "2025-07-20T00:00:00";
+
+    /* --- Mathematical Canvas Bouquet (Spiral Roses + Satin Bow + Butterflies) --- */
+    (function initBouquet() {
+      const canvas = document.getElementById("bouquetCanvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const GOLDEN_ANGLE = 137.507764 * Math.PI / 180;
+
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      // Color gradient: warm orange (#d9834a) -> gold (#e8b06a) -> peach (#f0c9a0) -> champagne (#fae4c4)
+      function paletteColor(t, alpha) {
+        const stops = [
+          [217, 131, 74],  // #d9834a warm orange
+          [232, 176, 106], // #e8b06a gold
+          [240, 201, 160], // #f0c9a0 peach
+          [252, 232, 200]  // luminous champagne heart
+        ];
+        const clamped = Math.max(0, Math.min(1, t));
+        const scaled = clamped * (stops.length - 1);
+        const idx = Math.min(stops.length - 2, Math.floor(scaled));
+        const localT = smoothstep(0, 1, scaled - idx);
+        const r = Math.round(lerp(stops[idx][0], stops[idx + 1][0], localT));
+        const g = Math.round(lerp(stops[idx][1], stops[idx + 1][1], localT));
+        const b = Math.round(lerp(stops[idx][2], stops[idx + 1][2], localT));
+        return "rgba(" + r + "," + g + "," + b + "," + alpha.toFixed(3) + ")";
+      }
+
+      // Smoothstep butterfly-wing / silky petal contour given angle and radius
+      function drawWingPetal(targetCtx, angle, radius, widthFactor, fill, stroke) {
+        if (radius < 1.2) return;
+        const steps = 14;
+        targetCtx.save();
+        targetCtx.rotate(angle);
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, 0);
+
+        for (let i = 1; i <= steps; i++) {
+          const u = i / steps;
+          const rise = smoothstep(0.0, 0.36, u);
+          const taper = 1 - 0.86 * smoothstep(0.54, 1.0, u);
+          const wingLobe = 1 + 0.11 * Math.sin(u * Math.PI * 2);
+          const y = -u * radius;
+          const x = radius * widthFactor * rise * taper * wingLobe;
+          targetCtx.lineTo(x, y);
+        }
+
+        // Smooth rounded tip
+        targetCtx.lineTo(0, -radius * 1.03);
+
+        for (let i = steps; i >= 1; i--) {
+          const u = i / steps;
+          const rise = smoothstep(0.0, 0.36, u);
+          const taper = 1 - 0.86 * smoothstep(0.54, 1.0, u);
+          const wingLobe = 1 + 0.11 * Math.sin(u * Math.PI * 2);
+          const y = -u * radius;
+          const x = -radius * widthFactor * rise * taper * wingLobe;
+          targetCtx.lineTo(x, y);
+        }
+
+        targetCtx.closePath();
+        targetCtx.fillStyle = fill;
+        targetCtx.fill();
+        if (stroke) {
+          targetCtx.strokeStyle = stroke;
+          targetCtx.lineWidth = 0.65;
+          targetCtx.stroke();
+        }
+        targetCtx.restore();
+      }
+
+      // 6 roses arranged in a balanced bouquet (blooming sequentially over ~2 seconds)
+      const roses = [
+        { dx: -52, dy: -46, radius: 42, petals: 30, rot: 0.4,  delay: 0.10, dur: 0.78 },
+        { dx: 52,  dy: -44, radius: 41, petals: 30, rot: 1.85, delay: 0.32, dur: 0.78 },
+        { dx: -62, dy: 8,   radius: 47, petals: 32, rot: 2.65, delay: 0.54, dur: 0.78 },
+        { dx: 62,  dy: 10,  radius: 45, petals: 32, rot: 1.15, delay: 0.76, dur: 0.78 },
+        { dx: -5,  dy: 35,  radius: 43, petals: 30, rot: 0.85, delay: 0.98, dur: 0.78 },
+        { dx: 2,   dy: -16, radius: 57, petals: 36, rot: 0.05, delay: 1.20, dur: 0.80 }
+      ];
+
+      // 10 small free-flying golden/peach butterflies orbiting the bouquet
+      const butterflies = [
+        { rx: -118, ry: -68, ax: 16, ay: 12, sx: 0.55, sy: 0.82, ph: 0.2,  size: 8.5, flap: 7.4, delay: 2.52 },
+        { rx: 120,  ry: -62, ax: 15, ay: 13, sx: 0.62, sy: 0.75, ph: 1.4,  size: 8.0, flap: 8.1, delay: 2.60 },
+        { rx: -132, ry: 8,   ax: 14, ay: 16, sx: 0.48, sy: 0.70, ph: 2.5,  size: 7.5, flap: 7.8, delay: 2.68 },
+        { rx: 132,  ry: 16,  ax: 15, ay: 14, sx: 0.52, sy: 0.78, ph: 3.7,  size: 9.0, flap: 6.9, delay: 2.74 },
+        { rx: -88,  ry: -102,ax: 18, ay: 10, sx: 0.44, sy: 0.68, ph: 4.4,  size: 7.0, flap: 8.4, delay: 2.82 },
+        { rx: 86,   ry: -98, ax: 17, ay: 11, sx: 0.58, sy: 0.72, ph: 5.1,  size: 7.4, flap: 7.6, delay: 2.90 },
+        { rx: -104, ry: 74,  ax: 14, ay: 12, sx: 0.50, sy: 0.84, ph: 0.9,  size: 7.2, flap: 8.0, delay: 2.96 },
+        { rx: 106,  ry: 78,  ax: 15, ay: 11, sx: 0.46, sy: 0.76, ph: 2.1,  size: 7.8, flap: 7.2, delay: 3.04 },
+        { rx: 0,    ry: -112,ax: 20, ay: 9,  sx: 0.42, sy: 0.64, ph: 3.1,  size: 6.8, flap: 8.6, delay: 3.10 },
+        { rx: -38,  ry: 104, ax: 14, ay: 9,  sx: 0.54, sy: 0.74, ph: 4.9,  size: 6.5, flap: 8.2, delay: 3.18 }
+      ];
+
+      function drawStems(targetCtx, cx, cy, unit, progress) {
+        if (progress <= 0.01) return;
+        const p = smoothstep(0, 1, progress);
+        const knotX = cx;
+        const knotY = cy + 84 * unit;
+
+        targetCtx.save();
+        targetCtx.globalAlpha = p * 0.65;
+        targetCtx.lineCap = "round";
+
+        for (let i = 0; i < roses.length; i++) {
+          const rose = roses[i];
+          const rx = cx + rose.dx * unit;
+          const ry = cy + rose.dy * unit;
+          const grad = targetCtx.createLinearGradient(rx, ry, knotX, knotY + 26 * unit);
+          grad.addColorStop(0, "rgba(217, 131, 74, 0.35)");
+          grad.addColorStop(0.65, "rgba(232, 176, 106, 0.55)");
+          grad.addColorStop(1, "rgba(184, 120, 66, 0.35)");
+
+          targetCtx.strokeStyle = grad;
+          targetCtx.lineWidth = 1.6 * unit;
+          targetCtx.beginPath();
+          targetCtx.moveTo(rx, ry + 14 * unit);
+          targetCtx.quadraticCurveTo(
+            lerp(rx, knotX, 0.45),
+            lerp(ry, knotY, 0.68),
+            knotX + (rx - knotX) * 0.08,
+            knotY + 22 * unit
+          );
+          targetCtx.stroke();
+        }
+
+        // Delicate golden accent leaves flanking the lower bouquet
+        const leaves = [
+          { x: -38, y: 58, a: -1.18, r: 34 },
+          { x: 38,  y: 58, a: 1.18,  r: 34 },
+          { x: -58, y: 38, a: -1.52, r: 28 },
+          { x: 58,  y: 38, a: 1.52,  r: 28 }
+        ];
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          targetCtx.save();
+          targetCtx.translate(cx + lf.x * unit, cy + lf.y * unit);
+          drawWingPetal(
+            targetCtx,
+            lf.a,
+            lf.r * unit * p,
+            0.24,
+            "rgba(196, 134, 76, 0.24)",
+            "rgba(240, 201, 160, 0.28)"
+          );
+          targetCtx.restore();
+        }
+        targetCtx.restore();
+      }
+
+      function drawSpiralRose(targetCtx, x, y, maxRadius, petalCount, baseRot, bloomProgress) {
+        if (bloomProgress <= 0.005) return;
+        const p = smoothstep(0, 1, bloomProgress);
+
+        targetCtx.save();
+        targetCtx.translate(x, y);
+
+        // Soft warm depth glow beneath each rose
+        const glow = targetCtx.createRadialGradient(0, 0, maxRadius * 0.08, 0, 0, maxRadius * 1.05);
+        glow.addColorStop(0, "rgba(240, 201, 160, " + (0.22 * p).toFixed(3) + ")");
+        glow.addColorStop(0.55, "rgba(217, 131, 74, " + (0.10 * p).toFixed(3) + ")");
+        glow.addColorStop(1, "rgba(11, 8, 6, 0)");
+        targetCtx.fillStyle = glow;
+        targetCtx.beginPath();
+        targetCtx.arc(0, 0, maxRadius * 1.05, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        // Draw outer petals first -> inner petals last so center layers cleanly on top
+        for (let i = 0; i < petalCount; i++) {
+          const t = i / (petalCount - 1); // 0 = outer, 1 = inner
+          const petalStart = (1 - t) * 0.42;
+          const localP = smoothstep(petalStart, Math.min(1, petalStart + 0.58), p);
+          if (localP <= 0.01) continue;
+
+          // Radius shrinks smoothly each turn along the golden-angle spiral
+          const shrink = Math.pow(1 - t * 0.78, 0.72);
+          const r = maxRadius * shrink * (0.22 + 0.78 * localP);
+          const angle = baseRot + i * GOLDEN_ANGLE + (1 - localP) * -0.45;
+          const offsetDist = maxRadius * 0.16 * (1 - t) * localP;
+
+          targetCtx.save();
+          targetCtx.translate(Math.sin(angle) * offsetDist, -Math.cos(angle) * offsetDist);
+
+          const grad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, r);
+          grad.addColorStop(0, paletteColor(Math.max(0, t - 0.18), 0.84 * localP));
+          grad.addColorStop(0.55, paletteColor(Math.min(1, t + 0.08), 0.90 * localP));
+          grad.addColorStop(1, paletteColor(Math.min(1, t + 0.26), 0.94 * localP));
+
+          const stroke = "rgba(255, 236, 206, " + (0.24 * localP).toFixed(3) + ")";
+          drawWingPetal(targetCtx, angle, r, 0.44 - t * 0.06, grad, stroke);
+          targetCtx.restore();
+        }
+
+        // Luminous golden heart
+        const coreR = maxRadius * 0.15 * p;
+        const coreGrad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, coreR);
+        coreGrad.addColorStop(0, "rgba(255, 245, 224, " + (0.95 * p).toFixed(3) + ")");
+        coreGrad.addColorStop(0.6, "rgba(240, 201, 160, " + (0.78 * p).toFixed(3) + ")");
+        coreGrad.addColorStop(1, "rgba(232, 176, 106, 0)");
+        targetCtx.fillStyle = coreGrad;
+        targetCtx.beginPath();
+        targetCtx.arc(0, 0, coreR, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        targetCtx.restore();
+      }
+
+      // Soft satin bow (two loops + two flowing tails + center knot)
+      function drawSatinBow(targetCtx, cx, cy, unit, progress) {
+        if (progress <= 0.01) return;
+        const p = smoothstep(0, 1, progress);
+        const bx = cx;
+        const by = cy + 86 * unit;
+
+        targetCtx.save();
+        targetCtx.translate(bx, by);
+        targetCtx.scale(0.6 + 0.4 * p, 0.6 + 0.4 * p);
+        targetCtx.globalAlpha = p;
+
+        // Two flowing satin tails
+        const tailS = unit;
+        for (let dir = -1; dir <= 1; dir += 2) {
+          const tailGrad = targetCtx.createLinearGradient(0, 0, dir * 38 * tailS, 56 * tailS);
+          tailGrad.addColorStop(0, "#c87542");
+          tailGrad.addColorStop(0.45, "#e8b06a");
+          tailGrad.addColorStop(0.8, "#f0c9a0");
+          tailGrad.addColorStop(1, "#d9834a");
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(dir * 3 * tailS, 3 * tailS);
+          targetCtx.bezierCurveTo(
+            dir * 16 * tailS, 18 * tailS,
+            dir * 24 * tailS, 34 * tailS,
+            dir * 38 * tailS, 52 * tailS
+          );
+          targetCtx.lineTo(dir * 28 * tailS, 47 * tailS);
+          targetCtx.lineTo(dir * 24 * tailS, 56 * tailS);
+          targetCtx.bezierCurveTo(
+            dir * 14 * tailS, 36 * tailS,
+            dir * 7 * tailS, 20 * tailS,
+            dir * -1 * tailS, 6 * tailS
+          );
+          targetCtx.closePath();
+          targetCtx.fillStyle = tailGrad;
+          targetCtx.fill();
+          targetCtx.strokeStyle = "rgba(255, 236, 204, 0.34)";
+          targetCtx.lineWidth = 0.7;
+          targetCtx.stroke();
+        }
+
+        // Two satin loops (left and right)
+        for (let dir = -1; dir <= 1; dir += 2) {
+          const loopGrad = targetCtx.createLinearGradient(0, -14 * tailS, dir * 48 * tailS, 14 * tailS);
+          loopGrad.addColorStop(0, "#c4703e");
+          loopGrad.addColorStop(0.35, "#e8b06a");
+          loopGrad.addColorStop(0.68, "#f4d5b0");
+          loopGrad.addColorStop(1, "#d9834a");
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(0, 0);
+          targetCtx.bezierCurveTo(
+            dir * 18 * tailS, -24 * tailS,
+            dir * 52 * tailS, -20 * tailS,
+            dir * 48 * tailS, 2 * tailS
+          );
+          targetCtx.bezierCurveTo(
+            dir * 46 * tailS, 20 * tailS,
+            dir * 18 * tailS, 16 * tailS,
+            0, 4 * tailS
+          );
+          targetCtx.closePath();
+          targetCtx.fillStyle = loopGrad;
+          targetCtx.fill();
+          targetCtx.strokeStyle = "rgba(255, 238, 210, 0.4)";
+          targetCtx.lineWidth = 0.8;
+          targetCtx.stroke();
+
+          // Inner silk fold crease
+          targetCtx.beginPath();
+          targetCtx.moveTo(dir * 6 * tailS, 1 * tailS);
+          targetCtx.quadraticCurveTo(dir * 26 * tailS, -4 * tailS, dir * 36 * tailS, 3 * tailS);
+          targetCtx.strokeStyle = "rgba(110, 54, 24, 0.35)";
+          targetCtx.lineWidth = 1.1 * tailS;
+          targetCtx.stroke();
+        }
+
+        // Satin center knot
+        const knotGrad = targetCtx.createRadialGradient(-2 * tailS, -2 * tailS, 1, 0, 1 * tailS, 11 * tailS);
+        knotGrad.addColorStop(0, "#fae2c2");
+        knotGrad.addColorStop(0.55, "#e8b06a");
+        knotGrad.addColorStop(1, "#c4703e");
+        targetCtx.beginPath();
+        targetCtx.ellipse(0, 2 * tailS, 8.5 * tailS, 7 * tailS, 0, 0, Math.PI * 2);
+        targetCtx.fillStyle = knotGrad;
+        targetCtx.fill();
+        targetCtx.strokeStyle = "rgba(255, 240, 216, 0.45)";
+        targetCtx.lineWidth = 0.7;
+        targetCtx.stroke();
+
+        targetCtx.restore();
+      }
+
+      // Draw a single fluttering butterfly using smoothstep wing curves
+      function drawButterfly(targetCtx, x, y, size, heading, flapPhase, alpha) {
+        if (alpha <= 0.01) return;
+        const flap = 0.28 + 0.72 * Math.abs(Math.cos(flapPhase));
+
+        targetCtx.save();
+        targetCtx.translate(x, y);
+        targetCtx.rotate(heading);
+        targetCtx.globalAlpha = alpha;
+
+        // Subtle golden shimmer aura
+        const aura = targetCtx.createRadialGradient(0, 0, 0, 0, 0, size * 1.8);
+        aura.addColorStop(0, "rgba(245, 214, 160, 0.24)");
+        aura.addColorStop(1, "rgba(245, 214, 160, 0)");
+        targetCtx.fillStyle = aura;
+        targetCtx.beginPath();
+        targetCtx.arc(0, 0, size * 1.8, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        for (let side = -1; side <= 1; side += 2) {
+          targetCtx.save();
+          targetCtx.scale(side * flap, 1);
+
+          // Upper forewing
+          const upperGrad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, size * 1.25);
+          upperGrad.addColorStop(0, "#d9834a");
+          upperGrad.addColorStop(0.55, "#e8b06a");
+          upperGrad.addColorStop(1, "#fae2c2");
+          drawWingPetal(targetCtx, 0.88, size * 1.25, 0.48, upperGrad, "rgba(255, 242, 218, 0.45)");
+
+          // Lower hindwing
+          const lowerGrad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, size * 0.85);
+          lowerGrad.addColorStop(0, "#d9834a");
+          lowerGrad.addColorStop(0.65, "#f0c9a0");
+          lowerGrad.addColorStop(1, "#e8b06a");
+          drawWingPetal(targetCtx, 2.08, size * 0.85, 0.46, lowerGrad, "rgba(255, 238, 210, 0.35)");
+
+          targetCtx.restore();
+        }
+
+        // Delicate luminous body
+        targetCtx.fillStyle = "#fce7c8";
+        targetCtx.beginPath();
+        targetCtx.ellipse(0, 0, size * 0.11, size * 0.42, 0, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        targetCtx.restore();
+      }
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let cacheCanvas = null;
+      let cacheReady = false;
+
+      function renderStaticBouquet(targetCtx, w, h, elapsed) {
+        const cx = w * 0.5;
+        const cy = h * 0.43;
+        const unit = Math.min(w, h) / 295;
+
+        const stemP = Math.min(1, Math.max(0, (elapsed - 0.15) / 1.4));
+        drawStems(targetCtx, cx, cy, unit, stemP);
+
+        for (let i = 0; i < roses.length; i++) {
+          const r = roses[i];
+          const rp = Math.min(1, Math.max(0, (elapsed - r.delay) / r.dur));
+          drawSpiralRose(
+            targetCtx,
+            cx + r.dx * unit,
+            cy + r.dy * unit,
+            r.radius * unit,
+            r.petals,
+            r.rot,
+            rp
+          );
+        }
+
+        const bowP = Math.min(1, Math.max(0, (elapsed - 1.98) / 0.65));
+        drawSatinBow(targetCtx, cx, cy, unit, bowP);
+      }
+
+      function buildCache() {
+        cacheCanvas = document.createElement("canvas");
+        cacheCanvas.width = Math.max(1, Math.round(width * dpr));
+        cacheCanvas.height = Math.max(1, Math.round(height * dpr));
+        const cctx = cacheCanvas.getContext("2d");
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderStaticBouquet(cctx, width, height, 4.0);
+        cacheReady = true;
+      }
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width || 320;
+        height = rect.height || 295;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cacheReady = false;
+      }
+
+      function drawButterflies(elapsed) {
+        const cx = width * 0.5;
+        const cy = height * 0.44;
+        const unit = Math.min(width, height) / 295;
+        const pad = 16;
+
+        for (let i = 0; i < butterflies.length; i++) {
+          const b = butterflies[i];
+          const bp = smoothstep(0, 1, (elapsed - b.delay) / 0.75);
+          if (bp <= 0.01) continue;
+
+          const t = elapsed;
+          const ox = Math.sin(t * b.sx + b.ph) * b.ax * unit;
+          const oy = Math.cos(t * b.sy + b.ph * 1.3) * b.ay * unit;
+          const vx = Math.cos(t * b.sx + b.ph) * b.sx * b.ax;
+          const vy = -Math.sin(t * b.sy + b.ph * 1.3) * b.sy * b.ay;
+
+          const bx = Math.max(pad, Math.min(width - pad, cx + b.rx * unit + ox));
+          const by = Math.max(pad, Math.min(height - pad, cy + b.ry * unit + oy));
+          const heading = Math.atan2(vy, vx) * 0.28 + Math.sin(t * 0.9 + b.ph) * 0.16;
+
+          drawButterfly(ctx, bx, by, b.size * unit, heading, t * b.flap + b.ph, bp * 0.92);
+        }
+      }
+
+      resize();
+
+      if (reduced) {
+        renderStaticBouquet(ctx, width, height, 4.0);
+        drawButterflies(4.0);
+        window.addEventListener("resize", function () {
+          resize();
+          renderStaticBouquet(ctx, width, height, 4.0);
+          drawButterflies(4.0);
+        });
+        return;
+      }
+
+      let startTime = null;
+      function frame(now) {
+        if (startTime === null) startTime = now;
+        const elapsed = (now - startTime) / 1000;
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (elapsed < 2.75) {
+          renderStaticBouquet(ctx, width, height, elapsed);
+        } else {
+          if (!cacheReady) buildCache();
+          const breathe = 1 + 0.013 * Math.sin((elapsed - 2.75) * 1.15);
+          ctx.save();
+          ctx.translate(width * 0.5, height * 0.45);
+          ctx.scale(breathe, breathe);
+          ctx.translate(-width * 0.5, -height * 0.45);
+          ctx.drawImage(cacheCanvas, 0, 0, width, height);
+          ctx.restore();
+        }
+
+        if (elapsed >= 2.5) {
+          drawButterflies(elapsed);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener("resize", function () {
+        resize();
+        if (startTime !== null && (performance.now() - startTime) / 1000 >= 2.75) {
+          buildCache();
+        }
+      });
+
+      requestAnimationFrame(frame);
+    })();
 
     /* --- Elapsed counter --- */
     (function initCounter() {
