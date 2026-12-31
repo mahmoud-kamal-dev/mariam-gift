@@ -1202,7 +1202,7 @@
     const SINCE = "2025-07-20T00:00:00";
     const YOUTUBE_VIDEO_ID = "fOir_5j2NaE"; // عمرو دياب - يا أحلى حاجة (سنة في حبك)
     const YOUTUBE_FALLBACK_ID = "PiNBIvUQKQ8";
-    const SONG_START_SECONDS = 15; // بداية الكلام مباشرة (يا أحلى حاجة في عمري)
+    const SONG_START_SECONDS = 124; // 2:04 - قبل أول كلمة (يا أحلى حاجة في عمري عند 2:05) بثانية واحدة
 
     /* --- 1. Stippled Luminous Bouquet + Satin Bow + 4-Point Glints + Butterflies (Video 1 inspired) --- */
     const bouquetController = (function initBouquet() {
@@ -1763,8 +1763,6 @@
             controls: 0,
             disablekb: 1,
             fs: 0,
-            loop: 1,
-            playlist: YOUTUBE_VIDEO_ID,
             playsinline: 1,
             rel: 0,
             modestbranding: 1,
@@ -1781,12 +1779,25 @@
             },
             onStateChange: function (event) {
               if (event.data === window.YT.PlayerState.PLAYING) {
+                if (!hasStartedOnce) {
+                  hasStartedOnce = true;
+                  try {
+                    if (typeof player.getCurrentTime === "function" && player.getCurrentTime() < SONG_START_SECONDS - 2) {
+                      player.seekTo(SONG_START_SECONDS, true);
+                    }
+                  } catch (e) {}
+                }
                 isPlaying = true;
                 syncUI();
-              } else if (
-                event.data === window.YT.PlayerState.PAUSED ||
-                event.data === window.YT.PlayerState.ENDED
-              ) {
+              } else if (event.data === window.YT.PlayerState.ENDED) {
+                try {
+                  player.seekTo(SONG_START_SECONDS, true);
+                  player.playVideo();
+                } catch (e) {
+                  isPlaying = false;
+                  syncUI();
+                }
+              } else if (event.data === window.YT.PlayerState.PAUSED) {
                 isPlaying = false;
                 syncUI();
               }
@@ -1818,7 +1829,6 @@
           player.unMute();
           player.setVolume(100);
           if (!hasStartedOnce) {
-            hasStartedOnce = true;
             player.seekTo(SONG_START_SECONDS, true);
           }
           player.playVideo();
